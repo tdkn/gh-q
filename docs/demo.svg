@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 352" width="600" height="352" role="img" aria-labelledby="title desc">
+  <title id="title">gh q demo</title>
+  <desc id="desc">A terminal running gh q. The owner cli is chosen by typing its name, the query "gh" filters its repositories, the selection moves to the cloned go-gh, and gh q prints the path of that checkout.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+    <clipPath id="window">
+      <rect x="20" y="12" width="560" height="318" rx="10"/>
+    </clipPath>
+  </defs>
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #e6edf3; white-space: pre; }
+    .a { fill: #39c5cf; }
+    .ak { fill: #39c5cf; font-weight: 700; }
+    .b { fill: #ffffff; font-weight: 700; }
+    .f { fill-opacity: 0.55; }
+    .g { fill: #3fb950; }
+    .m { fill: #7d8590; }
+    .cur { animation: blink 1s step-end infinite; }
+    .divider { stroke: #3d444d; stroke-width: 1; }
+    .fr { opacity: 0; animation-duration: 12.5s; animation-timing-function: step-end; animation-iteration-count: infinite; }
+    @keyframes blink { 50% { fill-opacity: 0; } }
+    @keyframes k0{0%{opacity:1}4.8%,100%{opacity:0}}.k0{animation-name:k0}
+    @keyframes k1{0%{opacity:0}4.8%{opacity:1}5.76%,100%{opacity:0}}.k1{animation-name:k1}
+    @keyframes k2{0%{opacity:0}5.76%{opacity:1}6.72%,100%{opacity:0}}.k2{animation-name:k2}
+    @keyframes k3{0%{opacity:0}6.72%{opacity:1}7.68%,100%{opacity:0}}.k3{animation-name:k3}
+    @keyframes k4{0%{opacity:0}7.68%{opacity:1}12%,100%{opacity:0}}.k4{animation-name:k4}
+    @keyframes k5{0%{opacity:0}12%{opacity:1}100%{opacity:1}}.k5{animation-name:k5}
+    @keyframes k6{0%{opacity:0}12%{opacity:1}18.4%,100%{opacity:0}}.k6{animation-name:k6}
+    @keyframes k7{0%{opacity:0}18.4%{opacity:1}19.6%,100%{opacity:0}}.k7{animation-name:k7}
+    @keyframes k8{0%{opacity:0}19.6%{opacity:1}20.8%,100%{opacity:0}}.k8{animation-name:k8}
+    @keyframes k9{0%{opacity:0}20.8%{opacity:1}26.4%,100%{opacity:0}}.k9{animation-name:k9}
+    @keyframes k10{0%{opacity:0}26.4%{opacity:1}40%,100%{opacity:0}}.k10{animation-name:k10}
+    @keyframes k11{0%{opacity:0}40%{opacity:1}41.2%,100%{opacity:0}}.k11{animation-name:k11}
+    @keyframes k12{0%{opacity:0}41.2%{opacity:1}100%{opacity:1}}.k12{animation-name:k12}
+    @keyframes k13{0%{opacity:0}12%{opacity:1}100%{opacity:1}}.k13{animation-name:k13}
+    @keyframes k14{0%{opacity:0}12%{opacity:1}18.4%,100%{opacity:0}}.k14{animation-name:k14}
+    @keyframes k15{0%{opacity:0}18.4%{opacity:1}19.6%,100%{opacity:0}}.k15{animation-name:k15}
+    @keyframes k16{0%{opacity:0}19.6%{opacity:1}20.8%,100%{opacity:0}}.k16{animation-name:k16}
+    @keyframes k17{0%{opacity:0}20.8%{opacity:1}26.4%,100%{opacity:0}}.k17{animation-name:k17}
+    @keyframes k18{0%{opacity:0}26.4%{opacity:1}31.2%,100%{opacity:0}}.k18{animation-name:k18}
+    @keyframes k19{0%{opacity:0}31.2%{opacity:1}40%,100%{opacity:0}}.k19{animation-name:k19}
+    @keyframes k20{0%{opacity:0}40%{opacity:1}41.2%,100%{opacity:0}}.k20{animation-name:k20}
+    @keyframes k21{0%{opacity:0}41.2%{opacity:1}52.8%,100%{opacity:0}}.k21{animation-name:k21}
+    @keyframes k22{0%{opacity:0}52.8%{opacity:1}100%{opacity:1}}.k22{animation-name:k22}
+    @keyframes k23{0%{opacity:0}12%{opacity:1}18.4%,100%{opacity:0}}.k23{animation-name:k23}
+    @keyframes k24{0%{opacity:0}18.4%{opacity:1}19.6%,100%{opacity:0}}.k24{animation-name:k24}
+    @keyframes k25{0%{opacity:0}19.6%{opacity:1}26.4%,100%{opacity:0}}.k25{animation-name:k25}
+    @keyframes k26{0%{opacity:0}26.4%{opacity:1}31.2%,100%{opacity:0}}.k26{animation-name:k26}
+    @keyframes k27{0%{opacity:0}31.2%{opacity:1}40%,100%{opacity:0}}.k27{animation-name:k27}
+    @keyframes k28{0%{opacity:0}40%{opacity:1}41.2%,100%{opacity:0}}.k28{animation-name:k28}
+    @keyframes k29{0%{opacity:0}41.2%{opacity:1}52.8%,100%{opacity:0}}.k29{animation-name:k29}
+    @keyframes k30{0%{opacity:0}52.8%{opacity:1}56.8%,100%{opacity:0}}.k30{animation-name:k30}
+    @keyframes k31{0%{opacity:0}56.8%{opacity:1}100%{opacity:1}}.k31{animation-name:k31}
+    @keyframes k32{0%{opacity:0}12%{opacity:1}18.4%,100%{opacity:0}}.k32{animation-name:k32}
+    @keyframes k33{0%{opacity:0}18.4%{opacity:1}19.6%,100%{opacity:0}}.k33{animation-name:k33}
+    @keyframes k34{0%{opacity:0}19.6%{opacity:1}26.4%,100%{opacity:0}}.k34{animation-name:k34}
+    @keyframes k35{0%{opacity:0}31.2%{opacity:1}40%,100%{opacity:0}}.k35{animation-name:k35}
+    @keyframes k36{0%{opacity:0}40%{opacity:1}41.2%,100%{opacity:0}}.k36{animation-name:k36}
+    @keyframes k37{0%{opacity:0}41.2%{opacity:1}56.8%,100%{opacity:0}}.k37{animation-name:k37}
+    @keyframes k38{0%{opacity:0}56.8%{opacity:1}100%{opacity:1}}.k38{animation-name:k38}
+    @keyframes k39{0%{opacity:0}12%{opacity:1}18.4%,100%{opacity:0}}.k39{animation-name:k39}
+    @keyframes k40{0%{opacity:0}18.4%{opacity:1}19.6%,100%{opacity:0}}.k40{animation-name:k40}
+    @keyframes k41{0%{opacity:0}31.2%{opacity:1}40%,100%{opacity:0}}.k41{animation-name:k41}
+    @keyframes k42{0%{opacity:0}40%{opacity:1}41.2%,100%{opacity:0}}.k42{animation-name:k42}
+    @keyframes k43{0%{opacity:0}41.2%{opacity:1}100%{opacity:1}}.k43{animation-name:k43}
+    @keyframes k44{0%{opacity:0}18.4%{opacity:1}19.6%,100%{opacity:0}}.k44{animation-name:k44}
+    @keyframes k45{0%{opacity:0}31.2%{opacity:1}40%,100%{opacity:0}}.k45{animation-name:k45}
+    @keyframes k46{0%{opacity:0}40%{opacity:1}41.2%,100%{opacity:0}}.k46{animation-name:k46}
+    @keyframes k47{0%{opacity:0}41.2%{opacity:1}52.8%,100%{opacity:0}}.k47{animation-name:k47}
+    @keyframes k48{0%{opacity:0}52.8%{opacity:1}56.8%,100%{opacity:0}}.k48{animation-name:k48}
+    @keyframes k49{0%{opacity:0}56.8%{opacity:1}100%{opacity:1}}.k49{animation-name:k49}
+    @keyframes k50{0%{opacity:0}31.2%{opacity:1}40%,100%{opacity:0}}.k50{animation-name:k50}
+    @keyframes k51{0%{opacity:0}40%{opacity:1}41.2%,100%{opacity:0}}.k51{animation-name:k51}
+    @keyframes k52{0%{opacity:0}41.2%{opacity:1}56.8%,100%{opacity:0}}.k52{animation-name:k52}
+    @keyframes k53{0%{opacity:0}56.8%{opacity:1}100%{opacity:1}}.k53{animation-name:k53}
+    @keyframes k54{0%{opacity:0}31.2%{opacity:1}41.2%,100%{opacity:0}}.k54{animation-name:k54}
+    @keyframes k55{0%{opacity:0}66.4%{opacity:1}100%{opacity:1}}.k55{animation-name:k55}
+    @keyframes k56{0%{opacity:0}31.2%{opacity:1}40%,100%{opacity:0}}.k56{animation-name:k56}
+    @keyframes k57{0%{opacity:0}40%{opacity:1}41.2%,100%{opacity:0}}.k57{animation-name:k57}
+    @keyframes k58{0%{opacity:0}66.4%{opacity:1}100%{opacity:1}}.k58{animation-name:k58}
+    @keyframes k59{0%{opacity:0}31.2%{opacity:1}40%,100%{opacity:0}}.k59{animation-name:k59}
+    @keyframes k60{0%{opacity:0}40%{opacity:1}41.2%,100%{opacity:0}}.k60{animation-name:k60}
+    @media (prefers-reduced-motion: reduce) {
+      .fr { animation-delay: -6s; animation-play-state: paused; }
+      .cur { animation: none; }
+    }
+  </style>
+
+  <rect x="20" y="12" width="560" height="318" rx="10" fill="#0d1117" filter="url(#shadow)"/>
+  <g clip-path="url(#window)">
+    <rect x="20" y="12" width="560" height="34" fill="#161b22"/>
+    <line x1="20" y1="46" x2="580" y2="46" stroke="#30363d"/>
+  </g>
+  <rect x="20.5" y="12.5" width="559" height="317" rx="9.5" fill="none" stroke="#30363d"/>
+  <circle cx="42" cy="29" r="6" fill="#ff5f57"/>
+  <circle cx="62" cy="29" r="6" fill="#febc2e"/>
+  <circle cx="82" cy="29" r="6" fill="#28c840"/>
+
+  <g class="fr k0"><text x="44" y="72" xml:space="preserve"><tspan class="m">$</tspan> <tspan class="cur">█</tspan></text></g>
+  <g class="fr k1"><text x="44" y="72" xml:space="preserve"><tspan class="m">$</tspan> g<tspan class="cur">█</tspan></text></g>
+  <g class="fr k2"><text x="44" y="72" xml:space="preserve"><tspan class="m">$</tspan> gh<tspan class="cur">█</tspan></text></g>
+  <g class="fr k3"><text x="44" y="72" xml:space="preserve"><tspan class="m">$</tspan> gh <tspan class="cur">█</tspan></text></g>
+  <g class="fr k4"><text x="44" y="72" xml:space="preserve"><tspan class="m">$</tspan> gh q<tspan class="cur">█</tspan></text></g>
+  <g class="fr k5"><text x="44" y="72" xml:space="preserve"><tspan class="m">$</tspan> gh q</text></g>
+  <g class="fr k6"><text x="44" y="94" xml:space="preserve"><tspan class="a">Owner ›</tspan> ▏<tspan class="f">Search or type an owner</tspan></text></g>
+  <g class="fr k7"><text x="44" y="94" xml:space="preserve"><tspan class="a">Owner ›</tspan> c▏</text></g>
+  <g class="fr k8"><text x="44" y="94" xml:space="preserve"><tspan class="a">Owner ›</tspan> cl▏</text></g>
+  <g class="fr k9"><text x="44" y="94" xml:space="preserve"><tspan class="a">Owner ›</tspan> cli▏</text></g>
+  <g class="fr k10"><text x="44" y="94" xml:space="preserve"><tspan class="a">cli ›</tspan> ▏<tspan class="f">Search repositories</tspan></text></g>
+  <g class="fr k11"><text x="44" y="94" xml:space="preserve"><tspan class="a">cli ›</tspan> g▏</text></g>
+  <g class="fr k12"><text x="44" y="94" xml:space="preserve"><tspan class="a">cli ›</tspan> gh▏</text></g>
+  <g class="fr k13"><line class="divider" x1="44" y1="111.5" x2="556" y2="111.5"/></g>
+  <g class="fr k14"><rect x="44" y="122" width="512" height="22" fill="#30363d"/><text x="44" y="138" xml:space="preserve"><tspan class="a">›</tspan> octocat</text></g>
+  <g class="fr k15"><rect x="44" y="122" width="512" height="22" fill="#30363d"/><text x="44" y="138" xml:space="preserve"><tspan class="a">›</tspan> <tspan class="b">c</tspan></text></g>
+  <g class="fr k16"><rect x="44" y="122" width="512" height="22" fill="#30363d"/><text x="44" y="138" xml:space="preserve"><tspan class="a">›</tspan> <tspan class="b">cl</tspan></text></g>
+  <g class="fr k17"><rect x="44" y="122" width="512" height="22" fill="#30363d"/><text x="44" y="138" xml:space="preserve"><tspan class="a">›</tspan> <tspan class="b">cli</tspan></text></g>
+  <g class="fr k18"><text x="44" y="138" xml:space="preserve">Loading cli repositories…</text></g>
+  <g class="fr k19"><rect x="44" y="122" width="512" height="22" fill="#30363d"/><text x="44" y="138" xml:space="preserve"><tspan class="a">›</tspan> browser</text></g>
+  <g class="fr k20"><rect x="44" y="122" width="512" height="22" fill="#30363d"/><text x="44" y="138" xml:space="preserve"><tspan class="a">›</tspan> desi<tspan class="b">g</tspan>n-studio</text></g>
+  <g class="fr k21"><rect x="44" y="122" width="512" height="22" fill="#30363d"/><text x="44" y="138" xml:space="preserve"><tspan class="a">›</tspan> <tspan class="b">gh</tspan>-extension-precompile</text></g>
+  <g class="fr k22"><text x="44" y="138" xml:space="preserve">  <tspan class="b">gh</tspan>-extension-precompile</text></g>
+  <g class="fr k23"><text x="44" y="160" xml:space="preserve">  octo-org</text></g>
+  <g class="fr k24"><text x="44" y="160" xml:space="preserve">  o<tspan class="b">c</tspan>tocat</text></g>
+  <g class="fr k25"><line class="divider" x1="44" y1="155.5" x2="556" y2="155.5"/></g>
+  <g class="fr k26"><text x="44" y="160" xml:space="preserve"><tspan class="b">⌫</tspan> <tspan class="f">Back</tspan><tspan class="f"> · </tspan><tspan class="b">Esc</tspan> <tspan class="f">Cancel</tspan></text></g>
+  <g class="fr k27"><text x="44" y="160" xml:space="preserve">  cli  <tspan class="g">✓ cloned</tspan></text></g>
+  <g class="fr k28"><text x="44" y="160" xml:space="preserve">  <tspan class="b">g</tspan>h-extension-precompile</text></g>
+  <g class="fr k29"><text x="44" y="160" xml:space="preserve">  <tspan class="b">gh</tspan>-webhook</text></g>
+  <g class="fr k30"><rect x="44" y="144" width="512" height="22" fill="#30363d"/><text x="44" y="160" xml:space="preserve"><tspan class="a">›</tspan> <tspan class="b">gh</tspan>-webhook</text></g>
+  <g class="fr k31"><text x="44" y="160" xml:space="preserve">  <tspan class="b">gh</tspan>-webhook</text></g>
+  <g class="fr k32"><line class="divider" x1="44" y1="177.5" x2="556" y2="177.5"/></g>
+  <g class="fr k33"><text x="44" y="182" xml:space="preserve">  o<tspan class="b">c</tspan>to-org</text></g>
+  <g class="fr k34"><text x="44" y="182" xml:space="preserve"><tspan class="b">↑↓</tspan> <tspan class="f">Move</tspan><tspan class="f"> · </tspan><tspan class="b">Tab</tspan> <tspan class="f">Select</tspan><tspan class="f"> · </tspan><tspan class="b">Esc</tspan> <tspan class="f">Cancel</tspan></text></g>
+  <g class="fr k35"><text x="44" y="182" xml:space="preserve">  design-studio</text></g>
+  <g class="fr k36"><text x="44" y="182" xml:space="preserve">  <tspan class="b">g</tspan>h-webhook</text></g>
+  <g class="fr k37"><text x="44" y="182" xml:space="preserve">  go-<tspan class="b">gh</tspan>  <tspan class="g">✓ cloned</tspan></text></g>
+  <g class="fr k38"><rect x="44" y="166" width="512" height="22" fill="#30363d"/><text x="44" y="182" xml:space="preserve"><tspan class="a">›</tspan> go-<tspan class="b">gh</tspan>  <tspan class="g">✓ cloned</tspan></text></g>
+  <g class="fr k39"><text x="44" y="204" xml:space="preserve"><tspan class="b">↑↓</tspan> <tspan class="f">Move</tspan><tspan class="f"> · </tspan><tspan class="b">Tab</tspan> <tspan class="f">Select</tspan><tspan class="f"> · </tspan><tspan class="b">Esc</tspan> <tspan class="f">Cancel</tspan></text></g>
+  <g class="fr k40"><line class="divider" x1="44" y1="199.5" x2="556" y2="199.5"/></g>
+  <g class="fr k41"><text x="44" y="204" xml:space="preserve">  gh-extension-precompile</text></g>
+  <g class="fr k42"><text x="44" y="204" xml:space="preserve">  <tspan class="b">g</tspan>o-gh  <tspan class="g">✓ cloned</tspan></text></g>
+  <g class="fr k43"><line class="divider" x1="44" y1="199.5" x2="556" y2="199.5"/></g>
+  <g class="fr k44"><text x="44" y="226" xml:space="preserve"><tspan class="b">↑↓</tspan> <tspan class="f">Move</tspan><tspan class="f"> · </tspan><tspan class="b">Tab</tspan> <tspan class="f">Select</tspan><tspan class="f"> · </tspan><tspan class="b">Esc</tspan> <tspan class="f">Cancel</tspan></text></g>
+  <g class="fr k45"><text x="44" y="226" xml:space="preserve">  gh-webhook</text></g>
+  <g class="fr k46"><text x="44" y="226" xml:space="preserve">  <tspan class="b">g</tspan>o-internal</text></g>
+  <g class="fr k47"><text x="44" y="226" xml:space="preserve"><tspan class="a">Clone to</tspan>  ~/ghq/github.com/cli/gh-extension-precompile</text></g>
+  <g class="fr k48"><text x="44" y="226" xml:space="preserve"><tspan class="a">Clone to</tspan>  ~/ghq/github.com/cli/gh-webhook</text></g>
+  <g class="fr k49"><text x="44" y="226" xml:space="preserve">Already at  ~/ghq/github.com/cli/go-gh</text></g>
+  <g class="fr k50"><text x="44" y="248" xml:space="preserve">  go-gh  <tspan class="g">✓ cloned</tspan></text></g>
+  <g class="fr k51"><text x="44" y="248" xml:space="preserve">  shurcooL-<tspan class="b">g</tspan>raphql</text></g>
+  <g class="fr k52"><text x="44" y="248" xml:space="preserve"><tspan class="b">↑↓</tspan> <tspan class="f">Move</tspan><tspan class="f"> · </tspan><tspan class="ak">Enter</tspan><tspan class="a"> Clone</tspan><tspan class="f"> · </tspan><tspan class="b">Esc</tspan> <tspan class="f">Cancel</tspan></text></g>
+  <g class="fr k53"><text x="44" y="248" xml:space="preserve"><tspan class="b">↑↓</tspan> <tspan class="f">Move</tspan><tspan class="f"> · </tspan><tspan class="b">Enter</tspan> <tspan class="f">Use</tspan><tspan class="f"> · </tspan><tspan class="b">Esc</tspan> <tspan class="f">Cancel</tspan></text></g>
+  <g class="fr k54"><line class="divider" x1="44" y1="265.5" x2="556" y2="265.5"/></g>
+  <g class="fr k55"><text x="44" y="270" xml:space="preserve">/home/octocat/ghq/github.com/cli/go-gh</text></g>
+  <g class="fr k56"><text x="44" y="292" xml:space="preserve"><tspan class="a">Clone to</tspan>  ~/ghq/github.com/cli/browser</text></g>
+  <g class="fr k57"><text x="44" y="292" xml:space="preserve"><tspan class="a">Clone to</tspan>  ~/ghq/github.com/cli/design-studio</text></g>
+  <g class="fr k58"><text x="44" y="292" xml:space="preserve"><tspan class="m">$</tspan> <tspan class="cur">█</tspan></text></g>
+  <g class="fr k59"><text x="44" y="314" xml:space="preserve"><tspan class="b">↑↓</tspan> <tspan class="f">Move</tspan><tspan class="f"> · </tspan><tspan class="ak">Enter</tspan><tspan class="a"> Clone</tspan><tspan class="f"> · </tspan><tspan class="b">⌫</tspan> <tspan class="f">Back</tspan><tspan class="f"> · </tspan><tspan class="b">Esc</tspan> <tspan class="f">Cancel</tspan></text></g>
+  <g class="fr k60"><text x="44" y="314" xml:space="preserve"><tspan class="b">↑↓</tspan> <tspan class="f">Move</tspan><tspan class="f"> · </tspan><tspan class="ak">Enter</tspan><tspan class="a"> Clone</tspan><tspan class="f"> · </tspan><tspan class="b">Esc</tspan> <tspan class="f">Cancel</tspan></text></g>
+</svg>

@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Go module updates change the release binaries, so they are fix commits
+  # that release-please turns into a patch release.
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: fix
+      include: scope
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
