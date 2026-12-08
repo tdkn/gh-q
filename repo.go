@@ -190,13 +190,13 @@ const (
 	conflict                   // anything else
 )
 
-// A directoryIndex caches directory listings, keyed by lowercase name, while
+// A directoryIndex caches directory listings, grouped by lowercase name, while
 // one owner's repositories are listed. A nil index reads each directory again,
 // so a confirmed choice sees changes made since the list was loaded.
-type directoryIndex map[string]map[string]string
+type directoryIndex map[string]map[string][]string
 
-// spelling returns the entry of dir whose name matches part ignoring case, or
-// "" when there is none.
+// spelling returns the entry of dir named part, or else the first entry whose
+// name matches part ignoring case, or "" when there is none.
 func (index directoryIndex) spelling(dir, part string) (string, error) {
 	names, ok := index[dir]
 	if !ok {
@@ -204,36 +204,43 @@ func (index directoryIndex) spelling(dir, part string) (string, error) {
 		if err != nil && !errors.Is(err, fs.ErrNotExist) {
 			return "", err
 		}
-		names = make(map[string]string, len(entries))
+		names = make(map[string][]string, len(entries))
 		for _, entry := range entries {
-			names[strings.ToLower(entry.Name())] = entry.Name()
+			key := strings.ToLower(entry.Name())
+			names[key] = append(names[key], entry.Name())
 		}
 		if index != nil {
 			index[dir] = names
 		}
 	}
-	return names[strings.ToLower(part)], nil
+	matches := names[strings.ToLower(part)]
+	switch {
+	case slices.Contains(matches, part):
+		return part, nil
+	case len(matches) > 0:
+		return matches[0], nil
+	}
+	return "", nil
 }
 
 // destination returns the checkout path of r under root, which is
 // root/host/path. For GitHub, existing directories are reused even when their
-// names differ in case.
+// names differ in case, and the path uses their spelling on disk. The listing
+// is read even when the path as written exists, because a case-insensitive
+// filesystem finds it under any spelling.
 func (r repository) destination(root string, index directoryIndex) (string, error) {
 	dir := root
 	parts := strings.Split(r.host+"/"+r.path, "/")
 	for i, part := range parts {
+		if r.host == githubHost {
+			spelling, err := index.spelling(dir, part)
+			if err != nil {
+				return "", err
+			}
+			part = cmp.Or(spelling, part)
+		}
 		path := filepath.Join(dir, part)
 		info, err := os.Lstat(path)
-		if errors.Is(err, fs.ErrNotExist) && r.host == githubHost {
-			spelling, readErr := index.spelling(dir, part)
-			if readErr != nil {
-				return "", readErr
-			}
-			if spelling != "" {
-				path = filepath.Join(dir, spelling)
-				info, err = os.Lstat(path)
-			}
-		}
 		if errors.Is(err, fs.ErrNotExist) {
 			return filepath.Join(append([]string{dir}, parts[i:]...)...), nil
 		}

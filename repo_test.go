@@ -47,14 +47,8 @@ func TestCheckoutIdentityAndExactLookup(t *testing.T) {
 		}
 		for _, args := range [][]string{{"get", tc.input}, {"list", "--exact", tc.input}} {
 			got, err := run(ctx, args)
-			// On case-insensitive filesystems either spelling resolves to the same checkout.
-			if err != nil || len(got) != 1 {
-				t.Fatalf("%v: %v %v", args, got, err)
-			}
-			gotInfo, err := os.Stat(got[0])
-			wantInfo, _ := os.Stat(path)
-			if err != nil || !os.SameFile(gotInfo, wantInfo) {
-				t.Fatal(got, err)
+			if err != nil || len(got) != 1 || got[0] != path {
+				t.Fatalf("%v: %v %v, want %s", args, got, err, path)
 			}
 		}
 		if git(t, "-C", path, "branch", "--show-current") != "work" || git(t, "-C", path, "status", "--porcelain") != "?? dirty" {
@@ -69,6 +63,24 @@ func TestCheckoutIdentityAndExactLookup(t *testing.T) {
 		got, err := run(ctx, []string{"list", "--exact", input})
 		if err != nil || len(got) != 0 {
 			t.Fatal(input, got, err)
+		}
+	}
+}
+
+func TestSpellingPrefersExactName(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "Tool"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := directoryIndex(nil).spelling(dir, "tool"); err != nil || got != "Tool" {
+		t.Fatal(got, err)
+	}
+	if err := os.Mkdir(filepath.Join(dir, "tool"), 0o755); err != nil {
+		t.Skip("the filesystem ignores case")
+	}
+	for _, name := range []string{"Tool", "tool"} {
+		if got, err := directoryIndex(nil).spelling(dir, name); err != nil || got != name {
+			t.Fatal(name, got, err)
 		}
 	}
 }
