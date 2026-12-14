@@ -122,16 +122,22 @@ func TestGitHubCloneThroughGH(t *testing.T) {
 	home := isolatedHome(t)
 	gh := filepath.Join(home, "gh")
 	script := `#!/bin/sh
-[ "$1 $2 $3 $5 $6 $7" = "repo clone github.com/cli/tool -- --origin origin" ] || exit 1
-git init -q "$4" && git -C "$4" remote add origin git@github.com:CLI/Tool.git
+[ "$1 $2 $5 $6 $7" = "repo clone -- --origin origin" ] || exit 1
+case "$3 $4" in
+  "github.com/cli/tool tool"|"github.com/cli/-tool ./-tool") ;;
+  *) exit 1 ;;
+esac
+git init -q "$4" && git -C "$4" remote add origin "git@github.com:${3#github.com/}.git"
 `
 	if err := os.WriteFile(gh, []byte(script), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("GH_PATH", gh)
-	got, err := run(context.Background(), []string{"get", "cli/tool"})
-	if err != nil || !slices.Equal(got, []string{filepath.Join(home, "ghq/github.com/cli/tool")}) {
-		t.Fatal(got, err)
+	for _, name := range []string{"tool", "-tool"} {
+		got, err := run(context.Background(), []string{"get", "cli/" + name})
+		if err != nil || !slices.Equal(got, []string{filepath.Join(home, "ghq/github.com/cli", name)}) {
+			t.Fatal(got, err)
+		}
 	}
 }
 

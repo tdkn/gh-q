@@ -322,8 +322,11 @@ func (r repository) get(ctx context.Context, root string) (string, error) {
 		return "", err
 	}
 	defer os.RemoveAll(tmp)
-	stage := filepath.Join(tmp, "checkout")
-	cmd := r.cloneCommand(ctx, stage)
+	// A relative destination keeps the temporary path out of Git's progress output.
+	name := filepath.Base(path)
+	stage := filepath.Join(tmp, name)
+	cmd := r.cloneCommand(ctx, name)
+	cmd.Dir = tmp
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stderr, os.Stderr
 	if err := cmd.Run(); err != nil {
 		return "", fmt.Errorf("clone failed: %w", err)
@@ -347,6 +350,9 @@ func (r repository) get(ctx context.Context, root string) (string, error) {
 // clone.defaultRemoteName, because checkouts are identified by their origin.
 func (r repository) cloneCommand(ctx context.Context, dir string) *exec.Cmd {
 	if r.host == githubHost {
+		if strings.HasPrefix(dir, "-") {
+			dir = "./" + dir
+		}
 		return exec.CommandContext(ctx, ghPath(), "repo", "clone", githubHost+"/"+r.path, dir, "--", "--origin", "origin")
 	}
 	return exec.CommandContext(ctx, "git", "clone", "--origin", "origin", "--", r.remote, dir)
