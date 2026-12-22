@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/tdkn/gh-q/compare/v0.1.1...v0.1.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* show the repository name in clone progress ([#8](https://github.com/tdkn/gh-q/issues/8)) ([27bdec1](https://github.com/tdkn/gh-q/commit/27bdec1e90637521631c3f699d3440da1ed239c0))
+
 ## [0.1.1](https://github.com/tdkn/gh-q/compare/v0.1.0...v0.1.1) (2026-12-08)
 
 
